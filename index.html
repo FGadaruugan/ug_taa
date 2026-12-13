@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Үг таа</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header>
+      <div class="logo">ҮТ</div>
+      <div><p class="eyebrow">ҮГИЙН ТОГЛООМ</p><h1>Үг таа!</h1></div>
+    </header>
+    <p class="intro">5 үсэгтэй нууц үгийг таагаарай. Үсэг бүрийн өнгө танд сэжүүр өгнө.</p>
+    <section class="legend" aria-label="Тайлбар">
+      <span><i class="tile exact"></i> Зөв үсэг, зөв байрлал</span>
+      <span><i class="tile present"></i> Зөв үсэг, буруу байрлал</span>
+      <span><i class="tile absent"></i> Энэ үгэнд байхгүй</span>
+    </section>
+    <section class="board" id="board" aria-label="Таалтын үр дүн"></section>
+    <form id="guess-form" autocomplete="off">
+      <label for="guess">Таах үгээ бичнэ үү</label>
+      <div class="entry">
+        <input id="guess" type="text" maxlength="5" minlength="5" placeholder="Жишээ: бороо" aria-label="5 үсэгтэй үг" required>
+        <button type="submit">Таах</button>
+      </div>
+    </form>
+    <p id="message" class="message" role="status">5 үсэг оруулаад Таах товчийг дараарай.</p>
+    <button id="restart" class="restart" type="button">Дахин эхлэх</button>
+    <p class="small">Одоогийн хувилбарын нууц үг: 5 үсэгтэй монгол үг.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
