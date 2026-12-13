@@ -1,6 +1,6 @@
 // Supabase project URL болон anon key-гээ энд тохируулна. Service role key-г ЭНД ХЭЗЭЭ Ч БҮҮ ХИЙ.
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://ozbcmjcawpnbxfnkvscd.supabase.co";
+const SUPABASE_ANON_KEY = "PASTE_FISCH_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE";
 
 const loginPanel = document.getElementById("login-panel");
 const gamePanel = document.getElementById("game-panel");
@@ -34,7 +34,7 @@ function drawHistory(guesses, feedback) {
 }
 
 async function loadToday() {
-  const { data, error } = await db.rpc("get_today_game");
+  const { data, error } = await db.rpc("ug_get_today_game");
   if (error) {
     message.textContent = "Тоглоом ачаалж чадсангүй: " + error.message;
     return;
@@ -90,7 +90,7 @@ form.addEventListener("submit", async event => {
   }
   setLocked(true);
   message.textContent = "Шалгаж байна...";
-  const { data, error } = await db.rpc("submit_guess", { p_guess: guess });
+  const { data, error } = await db.rpc("ug_submit_guess", { p_guess: guess });
   input.value = "";
   if (error) {
     message.textContent = "Алдаа: " + error.message;
@@ -110,7 +110,7 @@ form.addEventListener("submit", async event => {
 });
 
 async function start() {
-  if (SUPABASE_URL.startsWith("YOUR_") || SUPABASE_ANON_KEY.startsWith("YOUR_")) {
+  if (SUPABASE_URL.startsWith("YOUR_") || SUPABASE_ANON_KEY.startsWith("PASTE_")) {
     warning.hidden = false;
     loginPanel.hidden = true;
     return;
