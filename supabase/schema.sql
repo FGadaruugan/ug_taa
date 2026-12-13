@@ -23,7 +23,7 @@ returns jsonb language plpgsql security definer set search_path = public
 as $$
 declare
   uid uuid := auth.uid();
-  today date := (now() at time zone 'UTC')::date;
+  today date := (now() at time zone 'Asia/Ulaanbaatar')::date;
   a public.daily_attempts%rowtype;
   hist jsonb;
 begin
@@ -42,7 +42,7 @@ returns jsonb language plpgsql security definer set search_path = public
 as $$
 declare
   uid uuid := auth.uid();
-  today date := (now() at time zone 'UTC')::date;
+  today date := (now() at time zone 'Asia/Ulaanbaatar')::date;
   secret text;
   a public.daily_attempts%rowtype;
   marks jsonb := '[]'::jsonb;
@@ -95,5 +95,5 @@ grant execute on function public.submit_guess(text) to authenticated;
 
 -- Админ өдөр бүрийн үгийг SQL Editor-оос ингэж тохируулна:
 -- insert into public.daily_puzzles(puzzle_date,secret_word)
--- values ((now() at time zone 'UTC')::date, 'бороо')
+-- values ((now() at time zone 'Asia/Ulaanbaatar')::date, 'бороо')
 -- on conflict (puzzle_date) do update set secret_word=excluded.secret_word;
