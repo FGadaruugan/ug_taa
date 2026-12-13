@@ -4,33 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
-  <title>Үг таа</title>
+  <title>Үг таа!</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
   <main class="game">
-    <header>
-      <div class="logo">ҮТ</div>
-      <div><p class="eyebrow">ҮГИЙН ТОГЛООМ</p><h1>Үг таа!</h1></div>
-    </header>
-    <p class="intro">5 үсэгтэй нууц үгийг таагаарай. Үсэг бүрийн өнгө танд сэжүүр өгнө.</p>
-    <section class="legend" aria-label="Тайлбар">
-      <span><i class="tile exact"></i> Зөв үсэг, зөв байрлал</span>
-      <span><i class="tile present"></i> Зөв үсэг, буруу байрлал</span>
-      <span><i class="tile absent"></i> Энэ үгэнд байхгүй</span>
+    <header><div class="logo">ҮТ</div><div><p class="eyebrow">ӨДӨР БҮРИЙН ҮГИЙН ТОГЛООМ</p><h1>Үг таа!</h1></div></header>
+    <p class="intro">Өдөр бүр нэг нууц үг. Нийт 6 оролдлого.</p>
+    <section id="login-panel" class="panel">
+      <h2>Тоглохын тулд нэвтэрнэ үү</h2>
+      <button id="google-login" class="google">Google-ээр нэвтрэх</button>
+      <p class="hint">Тоглолтын үр дүн Google аккаунттай чинь холбогдон хадгалагдана.</p>
     </section>
-    <section class="board" id="board" aria-label="Таалтын үр дүн"></section>
-    <form id="guess-form" autocomplete="off">
-      <label for="guess">Таах үгээ бичнэ үү</label>
-      <div class="entry">
-        <input id="guess" type="text" maxlength="5" minlength="5" placeholder="Жишээ: бороо" aria-label="5 үсэгтэй үг" required>
-        <button type="submit">Таах</button>
+    <section id="game-panel" hidden>
+      <div class="account"><span id="user-email"></span><button id="logout" class="text-button">Гарах</button></div>
+      <div class="legend">
+        <span><i class="tile exact"></i> Зөв үсэг, зөв байрлал</span>
+        <span><i class="tile present"></i> Зөв үсэг, буруу байрлал</span>
+        <span><i class="tile absent"></i> Энэ үгэнд байхгүй</span>
       </div>
-    </form>
-    <p id="message" class="message" role="status">5 үсэг оруулаад Таах товчийг дараарай.</p>
-    <button id="restart" class="restart" type="button">Дахин эхлэх</button>
-    <p class="small">Одоогийн хувилбарын нууц үг: 5 үсэгтэй монгол үг.</p>
+      <div class="board" id="board" aria-label="Таалтын үр дүн"></div>
+      <form id="guess-form" autocomplete="off">
+        <label for="guess">5 үсэгтэй үгээ оруулна уу</label>
+        <div class="entry"><input id="guess" type="text" maxlength="5" placeholder="5 үсэг" required><button id="guess-button" type="submit">Таах</button></div>
+      </form>
+      <p id="message" class="message" role="status">Өнөөдрийн үгээ таагаарай!</p>
+      <div class="history"><h2>Өмнөх үр дүн</h2><p id="history-text">Ачаалж байна...</p></div>
+    </section>
+    <p id="config-warning" class="warning" hidden>Supabase тохиргоо хийгдээгүй байна. README зааврыг даган тохируулна уу.</p>
   </main>
-  <script src="script.js"></script>
 </body>
 </html>
