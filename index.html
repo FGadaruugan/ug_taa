@@ -4,36 +4,184 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
-  <title>Үг таа!</title>
+  <meta name="description" content="Үг таа! — Өдөр бүрийн 5 үсэгтэй монгол үгийн тоглоом.">
+  <title>Үг таа! — V2</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
-  <main class="game">
-    <header><div class="logo">ҮТ</div><div><p class="eyebrow">ӨДӨР БҮРИЙН ҮГИЙН ТОГЛООМ</p><h1>Үг таа!</h1></div></header>
-    <p class="intro">Өдөр бүр нэг нууц үг. Нийт 6 оролдлого.</p>
-    <section id="login-panel" class="panel">
-      <h2>Тоглохын тулд нэвтэрнэ үү</h2>
-      <button id="google-login" class="google">Google-ээр нэвтрэх</button>
-      <p class="hint">Тоглолтын үр дүн Google аккаунттай чинь холбогдон хадгалагдана.</p>
-    </section>
-    <section id="game-panel" hidden>
-      <div class="account"><span id="user-email"></span><button id="logout" class="text-button">Гарах</button></div>
-      <div class="legend">
-        <span><i class="tile exact"></i> Зөв үсэг, зөв байрлал</span>
-        <span><i class="tile present"></i> Зөв үсэг, буруу байрлал</span>
-        <span><i class="tile absent"></i> Энэ үгэнд байхгүй</span>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Үг таа нүүр">
+        <span class="logo">ҮТ</span>
+        <span>
+          <span class="eyebrow">MONGOLIAN WORD GAME · V2.0</span>
+          <h1>Үг таа!</h1>
+        </span>
+      </a>
+      <div class="top-actions">
+        <span id="account-label" class="account-label"></span>
+        <button id="logout" class="button button-quiet" type="button" hidden>Гарах</button>
       </div>
-      <div class="board" id="board" aria-label="Таалтын үр дүн"></div>
-      <form id="guess-form" autocomplete="off">
-        <label for="guess">5 үсэгтэй үгээ оруулна уу</label>
-        <div class="entry"><input id="guess" type="text" maxlength="5" placeholder="5 үсэг" required><button id="guess-button" type="submit">Таах</button></div>
-      </form>
-      <p id="message" class="message" role="status">Өнөөдрийн үгээ таагаарай!</p>
-      <div class="history"><h2>Өмнөх үр дүн</h2><p id="history-text">Ачаалж байна...</p></div>
+    </header>
+
+    <p class="subtitle">Өдөр бүр нэг шинэ үг. Зургаан оролдлогоор таагаарай.</p>
+
+    <section id="login-panel" class="login-card">
+      <div class="login-mark">ҮТ</div>
+      <p class="eyebrow">ТААЛТЫН АЯЛАЛ ЭХЭЛЛЭЭ</p>
+      <h2>Тоглоомдоо нэвтэр</h2>
+      <p class="muted">Google аккаунтаараа нэвтэрч тоглолт болон статистикаа хадгална.</p>
+      <button id="google-login" class="button button-primary button-wide" type="button">
+        <span class="google-g">G</span> Google-ээр нэвтрэх
+      </button>
     </section>
-    <p id="config-warning" class="warning" hidden>Supabase тохиргоо хийгдээгүй байна. README зааврыг даган тохируулна уу.</p>
+
+    <section id="game-panel" hidden>
+      <nav class="tabs" aria-label="Үндсэн цэс">
+        <button class="tab is-active" type="button" data-view="game" aria-selected="true">Тоглох</button>
+        <button class="tab" type="button" data-view="leaderboard" aria-selected="false">Чансаа</button>
+        <button class="tab" type="button" data-view="profile" aria-selected="false">Профайл</button>
+      </nav>
+
+      <section id="view-game" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ӨДӨР БҮРИЙН СОРИЛТ</p>
+            <h2>Өнөөдрийн үг</h2>
+          </div>
+          <span class="mode-pill"><span class="live-dot"></span> DAILY</span>
+        </div>
+
+        <div class="game-layout">
+          <section class="game-card">
+            <div class="legend">
+              <span><i class="tile exact"></i> Зөв үсэг, зөв байрлал</span>
+              <span><i class="tile present"></i> Зөв үсэг, буруу байрлал</span>
+              <span><i class="tile absent"></i> Энэ үгэнд байхгүй</span>
+            </div>
+            <div class="board-wrap">
+              <div class="board" id="board" aria-label="Таалтын үр дүн"></div>
+            </div>
+            <form id="guess-form" autocomplete="off">
+              <label for="guess">5 үсэгтэй үгээ оруулна уу</label>
+              <div class="entry">
+                <input id="guess" type="text" maxlength="5" placeholder="ҮГЭЭ БИЧ" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+                <button id="guess-button" class="button button-primary" type="submit">Таах</button>
+              </div>
+            </form>
+            <p id="message" class="message" role="status" aria-live="polite">Өнөөдрийн үгээ таагаарай!</p>
+          </section>
+
+          <aside class="side-card">
+            <div class="side-card-heading">
+              <h3>Өмнөх үр дүн</h3>
+              <span class="small-icon">↗</span>
+            </div>
+            <p id="history-text" class="history-text">Ачаалж байна...</p>
+            <div class="side-divider"></div>
+            <div class="tip-block">
+              <span class="tip-icon">✦</span>
+              <div>
+                <strong>Санамж</strong>
+                <p>Ногоон өнгө нь үсэг зөв байрлалдаа байгааг илтгэнэ.</p>
+              </div>
+            </div>
+            <div class="mini-stat">
+              <span>Өнөөдрийн оролдлого</span>
+              <strong id="attempt-count">0 / 6</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-leaderboard" class="view" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">GLOBAL RANKING</p>
+            <h2>Тоглогчдын чансаа</h2>
+            <p class="muted">Хамгийн олон ялалттай тоглогч тэргүүлнэ.</p>
+          </div>
+          <button id="refresh-leaderboard" class="button button-secondary" type="button">↻ Шинэчлэх</button>
+        </div>
+        <div class="leaderboard-card">
+          <div class="leaderboard-head">
+            <span>БАЙР / ТОГЛОГЧ</span>
+            <span>ЯЛАЛТ</span>
+            <span>WIN RATE</span>
+            <span>BEST STREAK</span>
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list">
+            <p class="empty-state">Чансаа ачаалж байна...</p>
+          </div>
+        </div>
+        <p id="leaderboard-note" class="footnote">Чансаа тоглолт дууссаны дараа шинэчлэгдэнэ.</p>
+      </section>
+
+      <section id="view-profile" class="view" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PLAYER PROFILE</p>
+            <h2>Миний профайл</h2>
+          </div>
+          <span class="mode-pill">V2 PROFILE</span>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-identity">
+            <div class="avatar-wrap">
+              <span id="avatar-fallback">Ү</span>
+              <img id="profile-avatar" alt="Профайлын зураг" hidden>
+            </div>
+            <div class="profile-copy">
+              <h3 id="profile-name">Тоглогч</h3>
+              <p id="profile-email" class="muted"></p>
+              <span class="profile-tag">Үг таа! тоглогч</span>
+            </div>
+          </div>
+          <div class="profile-summary">
+            <div><span>Нийт тоглолт</span><strong id="stat-games">0</strong></div>
+            <div><span>Ялалт</span><strong id="stat-wins">0</strong></div>
+            <div><span>Ялагдал</span><strong id="stat-losses">0</strong></div>
+            <div><span>Win rate</span><strong id="stat-winrate">0%</strong></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon">🔥</span>
+            <span class="stat-label">Одоогийн streak</span>
+            <strong id="stat-current-streak">0</strong>
+            <small>Дараалсан ялалт</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">🏆</span>
+            <span class="stat-label">Best streak</span>
+            <strong id="stat-best-streak">0</strong>
+            <small>Хамгийн урт дараалал</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">⌨</span>
+            <span class="stat-label">Нийт таалт</span>
+            <strong id="stat-total-guesses">0</strong>
+            <small>Оруулсан үг</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">📅</span>
+            <span class="stat-label">Сүүлд тоглосон</span>
+            <strong id="stat-last-played">—</strong>
+            <small>Монголын цагаар</small>
+          </article>
+        </div>
+        <p id="profile-note" class="footnote">Статистик нь тоглолт WIN эсвэл LOSE болж дуусахад бүртгэгдэнэ.</p>
+      </section>
+
+      <p id="v2-notice" class="v2-notice" role="status" hidden></p>
+    </section>
+
+    <p id="config-warning" class="warning" hidden>Supabase тохиргоо хийгдээгүй байна. script.js доторх public anon/publishable key-гээ тохируулна уу. Service role key бүү ашигла.</p>
+    <footer class="app-footer"><span>Үг таа! © 2026</span><span>V2.0 · Монгол үгийн тоглоом</span></footer>
   </main>
 </body>
 </html>
