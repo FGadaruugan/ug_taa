@@ -84,6 +84,7 @@ set search_path = public, auth
 as $$
 declare
   uid uuid := auth.uid();
+  today date := (now() at time zone 'Asia/Ulaanbaatar')::date;
   result jsonb;
 begin
   if uid is null then
@@ -95,7 +96,10 @@ begin
     'games_won', coalesce(s.games_won, 0),
     'games_lost', coalesce(s.games_lost, 0),
     'total_guesses', coalesce(s.total_guesses, 0),
-    'current_streak', coalesce(s.current_streak, 0),
+    'current_streak', case
+      when s.last_played_date >= today - 1 then coalesce(s.current_streak, 0)
+      else 0
+    end,
     'best_streak', coalesce(s.best_streak, 0),
     'last_played_date', s.last_played_date,
     'win_rate', case
